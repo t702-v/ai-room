@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #0b0d12;
+  background-image:
+    radial-gradient(900px 520px at 12% -10%, rgba(255, 178, 122, 0.13), transparent 60%),
+    radial-gradient(800px 500px at 88% 0%, rgba(122, 162, 255, 0.09), transparent 62%),
+    radial-gradient(700px 400px at 50% 110%, rgba(255, 140, 90, 0.06), transparent 60%);
+  background-attachment: fixed;
+  color: #f7e7c8;
+  font-family: ui-rounded, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 217, 160, 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 217, 160, 0.16);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 217, 160, 0.3);
+}
+
+@layer components {
+  .panel {
+    @apply flex min-h-0 flex-col rounded-2xl border border-white/[0.06] bg-night-700/60 shadow-lamp backdrop-blur-sm;
+  }
+  .panel-title {
+    @apply flex items-center gap-2 px-4 pt-3 text-[13px] font-medium tracking-wide text-warm-200/80;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-warm-100/80 transition hover:border-warm-300/40 hover:text-warm-100;
+  }
+  /* 房间平面图：宽屏按 3×3 的房屋轮廓摆，窄屏改成 2 列自动流（房间坐标由内联样式给出） */
+  .room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 639px) {
+    .room-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: none;
+      grid-auto-rows: 116px;
+    }
+    .room-grid > * {
+      grid-column: auto !important;
+      grid-row: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* HD-2D 全景：房间悬停变亮，角色轻微浮动 */
+  .iso-room {
+    transition: filter 160ms ease;
+  }
+  .iso-room:hover {
+    filter: brightness(1.14);
+  }
+  .iso-sprite {
+    animation: isoBob 3.4s ease-in-out infinite;
+  }
+}
+
+@keyframes isoBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}

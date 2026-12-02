@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+data/
+*.tsbuildinfo
+.env.local
+.env*.local
+.env
+.DS_Store
+Thumbs.db
+
+# 本地会话附件 / 任务日志，不进仓库
+.reasonix/
+
+# 编辑器
+.vscode/
+.idea/
