@@ -143,6 +143,8 @@ function load(): WorldState {
           ...base,
           roomId: a.roomId ?? base.home,
           online: a.online,
+          doing: a.doing ?? base.doing,
+          lastActiveAt: a.lastActiveAt ?? base.lastActiveAt,
           // 模型以代码 / 环境变量为准：旧数据里的模型名可能已经不被该 key 支持，
           // 继承下来会让角色静默降级成模拟器
           model: base.model,
